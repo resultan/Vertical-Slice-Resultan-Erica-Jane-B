@@ -126,29 +126,32 @@ VerticalSlice/
 
 ---
 
+
 ## API Endpoints
 
 ### Students
 
-| Method | Endpoint             | Description          | Request Body                                  |
-| ------ | -------------------- | -------------------- | --------------------------------------------- |
-| POST   | `/api/students`      | Create a new student | `{ firstName, lastName, email, dateOfBirth }` |
-| GET    | `/api/students/{id}` | Get student by ID    | —                                             |
+| Method | Endpoint | Description | Request Body |
+| ------ | -------- | ----------- | ------------ |
+| POST | `/api/students` | Create a new student | `{ firstName, lastName, email, dateOfBirth }` |
+| GET | `/api/students` | Get all students | — |
+| GET | `/api/students/{id}` | Get student by ID | — |
 
 ### Courses
 
-| Method | Endpoint            | Description         | Request Body               |
-| ------ | ------------------- | ------------------- | -------------------------- |
-| POST   | `/api/courses`      | Create a new course | `{ title, code, credits }` |
-| GET    | `/api/courses/{id}` | Get course by ID    | —                          |
+| Method | Endpoint | Description | Request Body |
+| ------ | -------- | ----------- | ------------ |
+| POST | `/api/courses` | Create a new course | `{ title, code, credits }` |
+| GET | `/api/courses` | Get all courses | — |
+| GET | `/api/courses/{id}` | Get course by ID | — |
 
 ### Admissions
 
-| Method | Endpoint               | Description                      | Request Body                               |
-| ------ | ---------------------- | -------------------------------- | ------------------------------------------ |
-| POST   | `/api/admissions`      | Create admission with courses    | `{ studentId, academicYear, courseIds[] }` |
-| GET    | `/api/admissions/{id}` | Get admission by ID with courses | —                                          |
-
+| Method | Endpoint | Description | Request Body |
+| ------ | -------- | ----------- | ------------ |
+| POST | `/api/admissions` | Create admission with courses | `{ studentId, academicYear, courseIds[] }` |
+| GET | `/api/admissions` | Get all admissions | — |
+| GET | `/api/admissions/{id}` | Get admission by ID with courses | — |
 ---
 
 ## Example Requests

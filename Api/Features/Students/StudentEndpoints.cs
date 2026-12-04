@@ -23,7 +23,7 @@ public static class StudentEndpoints
             .WithSummary("Create a new student");
 
         group.MapGet("/{id:guid}", GetById)
-            .WithName("GetStudentById")
+            .WithName(GetByIdRouteName)
             .WithSummary("Get student by ID");
     }
 
@@ -45,10 +45,10 @@ public static class StudentEndpoints
     {
         var result = await handler.HandleAsync(command, cancellationToken);
         return result.IsSuccess
-            ? TypedResults.CreatedAtRoute(result.Value, "GetStudentById", new { id = result.Value!.Id })
-            : result.ToProblemDetails();
+    ? TypedResults.CreatedAtRoute(result.Value, GetByIdRouteName, new { id = result.Value!.Id })
+    : result.ToProblemDetails();
     }
-
+    private const string GetByIdRouteName = "GetStudentById";
     private static async Task<IResult> GetById(
         Guid id,
         IQueryHandler<GetStudentByIdQuery, Result<GetStudentByIdResponse>> handler,
